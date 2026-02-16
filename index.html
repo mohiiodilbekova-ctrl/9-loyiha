@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinf albomi | To'liq funksional</title>
+    
+    <!-- Font Awesome ikonkalar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ============= GLOBAL STILLAR ============= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============= NAVIGATSIYA ============= */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .nav-brand {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #764ba2;
+        }
+
+        .nav-brand i {
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .foydalanuvchi-nomi {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .foydalanuvchi-nomi i {
+            color: #667eea;
+            margin-right: 5px;
+        }
+
+        .btn-outline {
+            padding: 8px 20px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            padding: 10px 25px;
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger {
+            padding: 10px 25px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #555;
+            cursor: pointer;
+        }
+
+        /* ============= QIDIRUV QISMI ============= */
+        .qidiruv-qism {
+            padding: 40px 0;
+        }
+
+        .qidiruv-konteyner {
+            background: white;
+            border-radius: 50px;
+            padding: 5px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .qidiruv-ikonka {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        .qidiruv-input {
+            flex: 1;
+            padding: 15px 5px;
+            border: none;
+            outline: none;
+            font-size: 1.1em;
+        }
+
+        .foydalanuvchi-aksiyalar {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .kategoriyalar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kategoriya-btn {
+            padding: 10px 25px;
+            border: none;
+            background: white;
+            border-radius: 30px;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .kategoriya-btn:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .kategoriya-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* ============= ASOSIY ALBOM ============= */
+        .asosiy-qism {
+            padding: 20px 0 60px;
+        }
+
+        .foto-soni {
+            text-align: center;
+            font-size: 1.2em;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .foto-soni span {
+            font-weight: 700;
+            font-size: 1.5em;
+        }
+
+        .rasmlar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .rasm-karta {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: kartaPaya 0.5s ease;
+        }
+
+        @keyframes kartaPaya {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rasm-karta:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .rasm-karta-rasm {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .rasm-karta:hover .rasm-karta-rasm {
+            transform: scale(1.05);
+        }
+
+        .rasm-karta-tafsilot {
+            padding: 20px;
+        }
+
+        .rasm-karta-tafsilot h3 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .rasm-karta-tafsilot p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .rasm-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .rasm-kategoriya {
+            display: inline-block;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            color: #764ba2;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .rasm-ega {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .rasm-ega i {
+            margin-right: 5px;
+        }
+
+        .rasm-sana {
+            font-size: 0.85em;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .empty-state i {
+            font-size: 4em;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #666;
+        }
+
+        /* ============= MODAL OYNALAR ============= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            overflow: auto;
+            animation: modalOchil 0.3s ease;
+        }
+
+        @keyframes modalOchil {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .modal-yopish {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #999;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-yopish:hover {
+            color: #667eea;
+            transform: rotate(90deg);
+        }
+
+        .modal-konteyner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .modal-rasm {
+            max-width: 90%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .modal-tafsilot {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-tafsilot h3 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .modal-tafsilot p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .modal-meta {
+            color: #999;
+            font-size: 0.95em;
+            margin: 15px 0;
+        }
+
+        .modal-meta i {
+            color: #667eea;
+            margin: 0 5px;
+        }
+
+        .modal-tugmalar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* ============= FORM ELEMENTLARI ============= */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-text {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .rasm-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* ============= AUTH SAHIFALARI ============= */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header i {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .auth-header h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .auth-header p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-check {
+            margin: 20px 0;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .auth-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* ============= PROFIL SAHIFASI ============= */
+        .profil-qism {
+            padding: 40px 0;
+        }
+
+        .profil-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .profil-rasm i {
+            color: #667eea;
+            font-size: 4em;
+        }
+
+        .profil-info {
+            flex: 1;
+        }
+
+        .profil-info h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .profil-info p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .profil-stats {
+            min-width: 150px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #764ba2;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .profil-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .sozlamalar-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .sozlamalar-form h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .sozlamalar-form hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 1px solid #eee;
+        }
+
+        /* ============= YUKLANISH INDIKATORI ============= */
+        .yuklanish {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .yuklanish-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #764ba2;
+            border-radius: 50%;
+            animation: spinner 1s linear infinite;
+        }
+
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ============= FOOTER ============= */
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        /* ============= RESPONSIVE ============= */
+        @media (max-width: 768px) {
+            .nav-menu,
+            .nav-auth {
+                display: none;
+            }
+            
+            .nav-menu.active,
+            .nav-auth.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .profil-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profil-tabs {
+                flex-direction: column;
+            }
+            
+            .modal-tugmalar {
+                flex-direction: column;
+            }
+            
+            .modal-tugmalar button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rasmlar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kategoriyalar {
+                gap: 8px;
+            }
+            
+            .kategoriya-btn {
+                padding: 8px 15px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ ASOSIY SAHIFA ============ -->
+    <div id="boshSahifa" style="display: none;">
+        <!-- Navigatsiya paneli -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-camera"></i>
+                    <span>Sinf albomi</span>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" onclick="sahifaKorsat('boshSahifa')" class="active">Albom</a>
+                    <a href="#" onclick="sahifaKorsat('meningAlbomim')" id="albomLink">Mening albomim</a>
+                    <a href="#" onclick="sahifaKorsat('profilSahifasi')" id="profilLink">Profil</a>
+                </div>
+                
+                <div class="nav-auth" id="navAuth">
+                    <!-- Dinamik ravishda to'ldiriladi -->
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Qidiruv va filtr qismi -->
+        <section class="qidiruv-qism">
+            <div class="container">
+                <div class="qidiruv-konteyner">
+                    <i class="fas fa-search qidiruv-ikonka"></i>
+                    <input 
+                        type="text" 
+                        id="qidiruvInput" 
+                        placeholder="Rasm nomini yoki egasini kiriting..."
+                        class="qidiruv-input"
+                    >
+                </div>
+                
+                <div class="foydalanuvchi-aksiyalar">
+                    <button class="btn-primary" id="rasmQoshishBtn" disabled>
+                        <i class="fas fa-plus-circle"></i>
+                        Rasm qo'shish
+                    </button>
+                </div>
+
+                <div class="kategoriyalar">
+                    <button class="kategoriya-btn active" data-kategoriya="barchasi">Barchasi</button>
+                    <button class="kategoriya-btn" data-kategoriya="sinf">Sinf hayoti</button>
+                    <button class="kategoriya-btn" data-kategoriya="sayohat">Sayohatlar</button>
+                    <button class="kategoriya-btn" data-kategoriya="sport">Sport</button>
+                    <button class="kategoriya-btn" data-kategoriya="bayram">Bayramlar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Asosiy albom -->
+        <main class="asosiy-qism">
+            <div class="container">
+                <div class="foto-soni">
+                    <span id="jamiFoto">0</span> ta rasm
+                </div>
+                
+                <div class="rasmlar-grid" id="rasmlarGrid">
+                    <!-- Rasmlar shu yerga chiqadi -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============ LOGIN SAHIFASI ============ -->
+    <div id="loginSahifasi">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-camera fa-3x"></i>
+                    <h2>Tizimga kirish</h2>
+                    <p>Rasmlarni ko'rish va qo'shish uchun tizimga kiring</p>
+                </div>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Email manzilingiz" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginParol">
+                            <i class="fas fa-lock"></i>
+                            Parol
+                        </label>
+                        <input type="password" id="loginParol" class="form-control" placeholder="Parolingiz" required>
+                    </div>
+                    
+                    <div class="form-check">
+                        <label>
+                            <input type="checkbox" id="eslabQol"> Eslab qol
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Kirish
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Hisobingiz yo'qmi? <a href="#" onclick="sahifaKorsat('registerSahifasi')">Ro'yxatdan o'tish</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ REGISTER SAHIFASI ============ -->
+    <div id="registerSahifasi" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-camera fa-3x"></i>
+                    <h2>Ro'yxatdan o'tish</h2>
+                    <p>Yangi hisob yarating va rasmlarni ulashing</p>
+                </div>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="registerIsm">
+                                <i class="fas fa-user"></i>
+                                Ism
+                            </label>
+                            <input type="text" id="registerIsm" class="form-control" placeholder="Ismingiz" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerFamiliya">
+                                <i class="fas fa-user"></i>
+                                Familiya
+                            </label>
+                            <input type="text" id="registerFamiliya" class="form-control" placeholder="Familiyangiz" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="Email manzilingiz" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerSinf">
+                            <i class="fas fa-school"></i>
+                            Sinf
+                        </label>
+                        <select id="registerSinf" class="form-control" required>
+                            <option value="">Sinfingizni tanlang</option>
+                            <option value="9A">9-A sinf</option>
+                            <option value="9B">9-B sinf</option>
+                            <option value="10A">10-A sinf</option>
+                            <option value="10B">10-B sinf</option>
+                            <option value="11A">11-A sinf</option>
+                            <option value="11B">11-B sinf</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerParol">
+                            <i class="fas fa-lock"></i>
+                            Parol
+                        </label>
+                        <input type="password" id="registerParol" class="form-control" placeholder="Parol" required>
+                        <small class="form-text">Kamida 6 ta belgi</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerParolQayta">
+                            <i class="fas fa-lock"></i>
+                            Parolni tasdiqlang
+                        </label>
+                        <input type="password" id="registerParolQayta" class="form-control" placeholder="Parolni qayta kiriting" required>
+                    </div>
+                    
+                    <div class="form-check">
+                        <label>
+                            <input type="checkbox" id="shartlar" required>
+                            <span class="form-text">Men <a href="#">foydalanish shartlari</a> bilan tanishdim va roziman</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i>
+                        Ro'yxatdan o'tish
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Hisobingiz bormi? <a href="#" onclick="sahifaKorsat('loginSahifasi')">Tizimga kirish</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ PROFIL SAHIFASI ============ -->
+    <div id="profilSahifasi" style="display: none;">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-camera"></i>
+                    <span>Sinf albomi</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="#" onclick="sahifaKorsat('boshSahifa')">Albom</a>
+                    <a href="#" onclick="sahifaKorsat('meningAlbomim')">Mening albomim</a>
+                    <a href="#" onclick="sahifaKorsat('profilSahifasi')" class="active">Profil</a>
+                </div>
+                
+                <div class="nav-auth" id="profilNavAuth">
+                    <!-- Dinamik -->
+                </div>
+            </div>
+        </nav>
+
+        <main class="profil-qism">
+            <div class="container">
+                <div class="profil-header">
+                    <div class="profil-rasm">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profil-info">
+                        <h2 id="profilIsm">Ism Familiya</h2>
+                        <p><i class="fas fa-envelope"></i> <span id="profilEmail">email@mail.com</span></p>
+                        <p><i class="fas fa-school"></i> <span id="profilSinf">9-A sinf</span></p>
+                        <p><i class="fas fa-calendar"></i> A'zo bo'lgan: <span id="profilSana">2026-01-01</span></p>
+                    </div>
+                    <div class="profil-stats">
+                        <div class="stat-card">
+                            <span class="stat-number" id="profilRasmlarSoni">0</span>
+                            <span class="stat-label">Rasmlar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profil-tabs">
+                    <button class="tab-btn active" onclick="tabKorsat('meningRasmlarTab')">Mening rasmlarim</button>
+                    <button class="tab-btn" onclick="tabKorsat('sozlamalarTab')">Sozlamalar</button>
+                </div>
+
+                <div class="tab-content active" id="meningRasmlarTab">
+                    <div class="rasmlar-grid" id="meningRasmlarGrid">
+                        <!-- Shaxsiy rasmlar -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="sozlamalarTab">
+                    <div class="sozlamalar-form">
+                        <h3>Profil sozlamalari</h3>
+                        
+                        <form id="profilSozlamalarForm">
+                            <div class="form-group">
+                                <label for="yangilanganIsm">Ism</label>
+                                <input type="text" id="yangilanganIsm" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="yangilanganFamiliya">Familiya</label>
+                                <input type="text" id="yangilanganFamiliya" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="yangilanganSinf">Sinf</label>
+                                <select id="yangilanganSinf" class="form-control">
+                                    <option value="9A">9-A sinf</option>
+                                    <option value="9B">9-B sinf</option>
+                                    <option value="10A">10-A sinf</option>
+                                    <option value="10B">10-B sinf</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">Saqlash</button>
+                        </form>
+                        
+                        <hr>
+                        
+                        <h3>Xavfsizlik</h3>
+                        <button class="btn-secondary" onclick="alert('Parolni o\'zgartirish')">Parolni o'zgartirish</button>
+                        <button class="btn-danger" onclick="chiqish()">Tizimdan chiqish</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============ MENING ALBOMIM SAHIFASI ============ -->
+    <div id="meningAlbomim" style="display: none;">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-camera"></i>
+                    <span>Sinf albomi</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="#" onclick="sahifaKorsat('boshSahifa')">Albom</a>
+                    <a href="#" onclick="sahifaKorsat('meningAlbomim')" class="active">Mening albomim</a>
+                    <a href="#" onclick="sahifaKorsat('profilSahifasi')">Profil</a>
+                </div>
+                
+                <div class="nav-auth" id="meningAlbomNavAuth">
+                    <!-- Dinamik -->
+                </div>
+            </div>
+        </nav>
+
+        <main class="asosiy-qism">
+            <div class="container">
+                <h2 style="color: white; text-align: center; margin-bottom: 20px;">Mening rasmlarim</h2>
+                <div class="rasmlar-grid" id="meningAlbomGrid">
+                    <!-- Mening rasmlarim -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============ MODAL OYNALAR ============ -->
+    
+    <!-- Rasm qo'shish modal oynasi -->
+    <div id="rasmQoshishModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-yopish" onclick="modalYopish('rasmQoshishModal')">&times;</span>
+            <h2><i class="fas fa-cloud-upload-alt"></i> Yangi rasm qo'shish</h2>
+            
+            <form id="rasmQoshishForm">
+                <div class="form-group">
+                    <label for="rasmSarlavha">Rasm sarlavhasi *</label>
+                    <input type="text" id="rasmSarlavha" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rasmTavsif">Tavsif</label>
+                    <textarea id="rasmTavsif" class="form-control" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rasmKategoriya">Kategoriya *</label>
+                    <select id="rasmKategoriya" class="form-control" required>
+                        <option value="sinf">Sinf hayoti</option>
+                        <option value="sayohat">Sayohat</option>
+                        <option value="sport">Sport</option>
+                        <option value="bayram">Bayram</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rasmFayl">Rasm fayli *</label>
+                    <input type="file" id="rasmFayl" class="form-control" accept="image/*" required onchange="rasmPrevyew(this)">
+                    <small class="form-text">Maksimal hajm: 5MB</small>
+                </div>
+                
+                <div class="form-group">
+                    <img id="rasmPreview" class="rasm-preview" src="#" alt="Rasm prevyew" style="display: none;">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="modalYopish('rasmQoshishModal')">Bekor qilish</button>
+                    <button type="submit" class="btn-primary">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rasmni kattalashtirish modal oynasi -->
+    <div id="rasmModal" class="modal">
+        <span class="modal-yopish" onclick="modalYopish('rasmModal')">&times;</span>
+        
+        <div class="modal-konteyner">
+            <img class="modal-rasm" id="modalRasm" src="" alt="">
+            
+            <div class="modal-tafsilot">
+                <h3 id="modalSarlavha"></h3>
+                <p id="modalTavsif"></p>
+                <p class="modal-meta">
+                    <i class="fas fa-user"></i> <span id="modalEga"></span> |
+                    <i class="fas fa-calendar"></i> <span id="modalSana"></span> |
+                    <span class="rasm-kategoriya" id="modalKategoriya"></span>
+                </p>
+                
+                <div class="modal-tugmalar">
+                    <button class="btn-secondary" id="modalOldingi">
+                        <i class="fas fa-arrow-left"></i> Oldingi
+                    </button>
+                    <button class="btn-primary" id="modalKeyingi">
+                        Keyingi <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yuklanish indikatori -->
+    <div class="yuklanish" id="yuklanish">
+        <div class="yuklanish-spinner"></div>
+    </div>
+
+    <!-- Footer (barcha sahifalar uchun) -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <p>&copy; 2026 Sinf albomi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============= KONSTANTALAR =============
+        const STORAGE_KEYS = {
+            USERS: 'sinfAlbomiFoydalanuvchilar',
+            CURRENT_USER: 'sinfAlbomiJoriyFoydalanuvchi',
+            PHOTOS: 'sinfAlbomiRasmlar'
+        };
+
+        // ============= GLOBAL O'ZGARUVCHILAR =============
+        let barchaRasmlar = [];
+        let filterlanganRasmlar = [];
+        let aktivKategoriya = 'barchasi';
+        let tanlanganRasmIndex = 0;
+        let joriySahifa = 'loginSahifasi';
+
+        // ============= BOSHLANG'ICH MA'LUMOTLAR =============
+        function initStorage() {
+            // Foydalanuvchilar
+            if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify([]));
+            }
+            
+            // Rasmlar - namuna rasmlar bilan
+            if (!localStorage.getItem(STORAGE_KEYS.PHOTOS)) {
+                const namunaRasmlar = [
+                    {
+                        id: '1',
+                        sarlavha: "Birinchi dars",
+                        tavsif: "2026-yil 1-sentyabr. Birinchi darsdagi fotosurat",
+                        kategoriya: "sinf",
+                        sana: new Date().toISOString(),
+                        fayl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400",
+                        foydalanuvchiId: "system",
+                        foydalanuvchiIsmi: "Admin"
+                    },
+                    {
+                        id: '2',
+                        sarlavha: "Sayohat",
+                        tavsif: "Parkka sayohat",
+                        kategoriya: "sayohat",
+                        sana: new Date().toISOString(),
+                        fayl: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?w=400",
+                        foydalanuvchiId: "system",
+                        foydalanuvchiIsmi: "Admin"
+                    },
+                    {
+                        id: '3',
+                        sarlavha: "Sport kuni",
+                        tavsif: "Futbol musobaqasi",
+                        kategoriya: "sport",
+                        sana: new Date().toISOString(),
+                        fayl: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=400",
+                        foydalanuvchiId: "system",
+                        foydalanuvchiIsmi: "Admin"
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.PHOTOS, JSON.stringify(namunaRasmlar));
+            }
+        }
+
+        // ============= SAHIFALARNI BOSHQARISH =============
+        function sahifaKorsat(sahifaId) {
+            // Ruxsat berilmagan sahifalarni tekshirish
+            const joriyFoydalanuvchi = getCurrentUser();
+            const ruxsatBerilganSahifalar = ['loginSahifasi', 'registerSahifasi'];
+            
+            if (!joriyFoydalanuvchi && !ruxsatBerilganSahifalar.includes(sahifaId)) {
+                // Agar login qilinmagan bo'lsa va sahifa ruxsat etilgan bo'lmasa, login sahifasiga o'tkazish
+                sahifaId = 'loginSahifasi';
+            }
+            
+            // Barcha sahifalarni yashirish
+            document.getElementById('boshSahifa').style.display = 'none';
+            document.getElementById('loginSahifasi').style.display = 'none';
+            document.getElementById('registerSahifasi').style.display = 'none';
+            document.getElementById('profilSahifasi').style.display = 'none';
+            document.getElementById('meningAlbomim').style.display = 'none';
+            
+            // Tanlangan sahifani ko'rsatish
+            document.getElementById(sahifaId).style.display = 'block';
+            joriySahifa = sahifaId;
+            
+            // Footerni hamma sahifada ko'rsatish
+            document.getElementById('footer').style.display = 'block';
+            
+            // Login/register sahifalarida footerni yashirish
+            if (sahifaId === 'loginSahifasi' || sahifaId === 'registerSahifasi') {
+                document.getElementById('footer').style.display = 'none';
+            }
+            
+            // Sahifaga mos ma'lumotlarni yuklash
+            if (sahifaId === 'boshSahifa') {
+                rasmlarniYuklash();
+                updateNavigation();
+            } else if (sahifaId === 'profilSahifasi') {
+                profilMalumotlariniYuklash();
+                updateNavigation();
+            } else if (sahifaId === 'meningAlbomim') {
+                meningAlbomimYuklash();
+                updateNavigation();
+            } else if (sahifaId === 'loginSahifasi' || sahifaId === 'registerSahifasi') {
+                updateNavigation();
+            }
+        }
+
+        // ============= AYTENTIFIKATSIYA =============
+        function registerUser(ism, familiya, email, sinf, parol) {
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            
+            if (users.find(u => u.email === email)) {
+                alert('Bu email allaqachon ro\'yxatdan o\'tgan');
+                return false;
+            }
+            
+            const yangiFoydalanuvchi = {
+                id: Date.now().toString(),
+                ism,
+                familiya,
+                email,
+                sinf,
+                parol: parol,
+                sana: new Date().toISOString()
+            };
+            
+            users.push(yangiFoydalanuvchi);
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+            
+            alert('Muvaffaqiyatli ro\'yxatdan o\'tdingiz! Endi tizimga kirishingiz mumkin.');
+            sahifaKorsat('loginSahifasi');
+            return true;
+        }
+
+        function loginUser(email, parol, eslabQol = false) {
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const user = users.find(u => u.email === email && u.parol === parol);
+            
+            if (user) {
+                const { parol, ...userWithoutPassword } = user;
+                localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(userWithoutPassword));
+                
+                if (eslabQol) {
+                    localStorage.setItem('rememberMe', 'true');
+                }
+                
+                alert('Xush kelibsiz, ' + user.ism + '!');
+                sahifaKorsat('boshSahifa');
+                return true;
+            }
+            
+            alert('Email yoki parol noto\'g\'ri');
+            return false;
+        }
+
+        function chiqish() {
+            localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+            localStorage.removeItem('rememberMe');
+            sahifaKorsat('loginSahifasi');
+        }
+
+        function getCurrentUser() {
+            const user = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+            return user ? JSON.parse(user) : null;
+        }
+
+        function isAuthenticated() {
+            return !!getCurrentUser();
+        }
+
+        function updateNavigation() {
+            const user = getCurrentUser();
+            
+            // Bosh sahifa navigatsiyasi
+            const navAuth = document.getElementById('navAuth');
+            const profilNavAuth = document.getElementById('profilNavAuth');
+            const meningAlbomNavAuth = document.getElementById('meningAlbomNavAuth');
+            const rasmQoshishBtn = document.getElementById('rasmQoshishBtn');
+            
+            const navElements = [navAuth, profilNavAuth, meningAlbomNavAuth];
+            
+            navElements.forEach(el => {
+                if (el) {
+                    if (user) {
+                        el.innerHTML = `
+                            <span class="foydalanuvchi-nomi">
+                                <i class="fas fa-user"></i> ${user.ism} ${user.familiya}
+                            </span>
+                            <button class="btn-outline" onclick="chiqish()">
+                                <i class="fas fa-sign-out-alt"></i> Chiqish
+                            </button>
+                        `;
+                    } else {
+                        el.innerHTML = `
+                            <button class="btn-outline" onclick="sahifaKorsat('loginSahifasi')">Kirish</button>
+                            <button class="btn-primary" onclick="sahifaKorsat('registerSahifasi')">Ro'yxatdan o'tish</button>
+                        `;
+                    }
+                }
+            });
+            
+            // Rasm qo'shish tugmasi
+            if (rasmQoshishBtn) {
+                rasmQoshishBtn.disabled = !user;
+            }
+        }
+
+        // ============= RASMLAR BILAN ISHLASH =============
+        function rasmlarniYuklash() {
+            yuklanishniKorsat();
+            
+            setTimeout(() => {
+                barchaRasmlar = JSON.parse(localStorage.getItem(STORAGE_KEYS.PHOTOS)) || [];
+                filterlanganRasmlar = [...barchaRasmlar];
+                
+                rasmlarniChiqar(filterlanganRasmlar, 'rasmlarGrid');
+                document.getElementById('jamiFoto').textContent = filterlanganRasmlar.length;
+                
+                yuklanishniYashir();
+            }, 500);
+        }
+
+        function meningAlbomimYuklash() {
+            const user = getCurrentUser();
+            if (!user) {
+                alert('Avval tizimga kiring!');
+                sahifaKorsat('loginSahifasi');
+                return;
+            }
+            
+            const grid = document.getElementById('meningAlbomGrid');
+            const barchaRasmlar = JSON.parse(localStorage.getItem(STORAGE_KEYS.PHOTOS)) || [];
+            const meningRasmlar = barchaRasmlar.filter(r => r.foydalanuvchiId === user.id);
+            
+            rasmlarniChiqar(meningRasmlar, 'meningAlbomGrid');
+        }
+
+        function rasmlarniChiqar(rasmlar, gridId) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            
+            if (rasmlar.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-images"></i>
+                        <h3>Hech qanday rasm topilmadi</h3>
+                        <p>Birinchi rasmni qo'shish orqali albomni boshlang!</p>
+                        ${isAuthenticated() ? '<button class="btn-primary" onclick="modalOchish(\'rasmQoshishModal\')"><i class="fas fa-plus-circle"></i> Rasm qo\'shish</button>' : ''}
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            rasmlar.forEach((rasm, index) => {
+                html += `
+                    <div class="rasm-karta" onclick="rasmniOchir('${gridId}', ${index})">
+                        <img src="${rasm.fayl}" alt="${rasm.sarlavha}" class="rasm-karta-rasm" 
+                             onerror="this.src='https://i.pinimg.com/736x/95/9b/b9/959bb961e01fc496c9d8dfa24c6c09cb.jpg'">
+                        <div class="rasm-karta-tafsilot">
+                            <h3>${rasm.sarlavha}</h3>
+                            <p>${rasm.tavsif ? rasm.tavsif.substring(0, 50) + (rasm.tavsif.length > 50 ? '...' : '') : ''}</p>
+                            <div class="rasm-meta">
+                                <span class="rasm-kategoriya">${kategoriyaNomi(rasm.kategoriya)}</span>
+                                <span class="rasm-ega"><i class="fas fa-user"></i> ${rasm.foydalanuvchiIsmi || 'Noma\'lum'}</span>
+                            </div>
+                            <div class="rasm-sana">
+                                <i class="far fa-calendar-alt"></i>
+                                ${sananiFormatla(rasm.sana)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+
+        function qidiruvTekshir() {
+            const qidiruvMatni = document.getElementById('qidiruvInput').value.toLowerCase();
+            
+            filterlanganRasmlar = barchaRasmlar.filter(rasm => {
+                const kategoriyaMos = aktivKategoriya === 'barchasi' || rasm.kategoriya === aktivKategoriya;
+                const qidiruvMos = rasm.sarlavha.toLowerCase().includes(qidiruvMatni) || 
+                                  (rasm.tavsif && rasm.tavsif.toLowerCase().includes(qidiruvMatni)) ||
+                                  (rasm.foydalanuvchiIsmi && rasm.foydalanuvchiIsmi.toLowerCase().includes(qidiruvMatni));
+                
+                return kategoriyaMos && qidiruvMos;
+            });
+            
+            rasmlarniChiqar(filterlanganRasmlar, 'rasmlarGrid');
+            document.getElementById('jamiFoto').textContent = filterlanganRasmlar.length;
+        }
+
+        function rasmQoshish(e) {
+            e.preventDefault();
+            
+            const user = getCurrentUser();
+            if (!user) {
+                alert('Iltimos, avval tizimga kiring');
+                sahifaKorsat('loginSahifasi');
+                return;
+            }
+            
+            const sarlavha = document.getElementById('rasmSarlavha').value;
+            const tavsif = document.getElementById('rasmTavsif').value;
+            const kategoriya = document.getElementById('rasmKategoriya').value;
+            const fayl = document.getElementById('rasmFayl').files[0];
+            
+            if (!sarlavha || !kategoriya || !fayl) {
+                alert('Barcha maydonlarni to\'ldiring');
+                return;
+            }
+            
+            if (fayl.size > 5 * 1024 * 1024) {
+                alert('Rasm hajmi 5MB dan kichik bo\'lishi kerak');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const yangiRasm = {
+                    id: Date.now().toString(),
+                    sarlavha: sarlavha,
+                    tavsif: tavsif,
+                    kategoriya: kategoriya,
+                    sana: new Date().toISOString(),
+                    fayl: event.target.result,
+                    foydalanuvchiId: user.id,
+                    foydalanuvchiIsmi: `${user.ism} ${user.familiya}`
+                };
+                
+                barchaRasmlar = JSON.parse(localStorage.getItem(STORAGE_KEYS.PHOTOS)) || [];
+                barchaRasmlar.push(yangiRasm);
+                localStorage.setItem(STORAGE_KEYS.PHOTOS, JSON.stringify(barchaRasmlar));
+                
+                document.getElementById('rasmQoshishForm').reset();
+                document.getElementById('rasmPreview').style.display = 'none';
+                
+                modalYopish('rasmQoshishModal');
+                
+                if (joriySahifa === 'boshSahifa') {
+                    rasmlarniYuklash();
+                } else if (joriySahifa === 'meningAlbomim') {
+                    meningAlbomimYuklash();
+                }
+                
+                alert('Rasm muvaffaqiyatli qo\'shildi!');
+            };
+            
+            reader.readAsDataURL(fayl);
+        }
+
+        function rasmPrevyew(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('rasmPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function rasmniOchir(gridId, index) {
+            let rasmlar;
+            
+            if (gridId === 'rasmlarGrid') {
+                rasmlar = filterlanganRasmlar;
+            } else if (gridId === 'meningAlbomGrid') {
+                const user = getCurrentUser();
+                const barcha = JSON.parse(localStorage.getItem(STORAGE_KEYS.PHOTOS)) || [];
+                rasmlar = barcha.filter(r => r.foydalanuvchiId === user.id);
+            } else if (gridId === 'meningRasmlarGrid') {
+                const user = getCurrentUser();
+                const barcha = JSON.parse(localStorage.getItem(STORAGE_KEYS.PHOTOS)) || [];
+                rasmlar = barcha.filter(r => r.foydalanuvchiId === user.id);
+            } else {
+                rasmlar = filterlanganRasmlar;
+            }
+            
+            if (!rasmlar || rasmlar.length === 0) return;
+            
+            const rasm = rasmlar[index];
+            if (!rasm) return;
+            
+            document.getElementById('modalRasm').src = rasm.fayl;
+            document.getElementById('modalSarlavha').textContent = rasm.sarlavha;
+            document.getElementById('modalTavsif').textContent = rasm.tavsif || '';
+            document.getElementById('modalEga').textContent = rasm.foydalanuvchiIsmi || 'Noma\'lum';
+            document.getElementById('modalSana').textContent = sananiFormatla(rasm.sana);
+            document.getElementById('modalKategoriya').textContent = kategoriyaNomi(rasm.kategoriya);
+            
+            modalOchish('rasmModal');
+        }
+
+        // ============= PROFIL =============
+        function profilMalumotlariniYuklash() {
+            const user = getCurrentUser();
+            if (!user) {
+                sahifaKorsat('loginSahifasi');
+                return;
+            }
+            
+            document.getElementById('profilIsm').textContent = `${user.ism} ${user.familiya}`;
+            document.getElementById('profilEmail').textContent = user.email;
+            document.getElementById('profilSinf').textContent = user.sinf;
+            document.getElementById('profilSana').textContent = sananiFormatla(user.sana);
+            
+            const rasmlar = JSON.parse(localStorage.getItem(STORAGE_KEYS.PHOTOS)) || [];
+            const meningRasmlar = rasmlar.filter(r => r.foydalanuvchiId === user.id);
+            document.getElementById('profilRasmlarSoni').textContent = meningRasmlar.length;
+            
+            rasmlarniChiqar(meningRasmlar, 'meningRasmlarGrid');
+            
+            document.getElementById('yangilanganIsm').value = user.ism;
+            document.getElementById('yangilanganFamiliya').value = user.familiya;
+            document.getElementById('yangilanganSinf').value = user.sinf;
+        }
+
+        // ============= MODAL BOSHQARISH =============
+        function modalOchish(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function modalYopish(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // ============= TAB BOSHQARISH =============
+        function tabKorsat(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============= YUKLANISH =============
+        function yuklanishniKorsat() {
+            document.getElementById('yuklanish').style.display = 'flex';
+        }
+
+        function yuklanishniYashir() {
+            document.getElementById('yuklanish').style.display = 'none';
+        }
+
+        // ============= YORDAMCHI FUNKSIYALAR =============
+        function kategoriyaNomi(kod) {
+            const kategoriyalar = {
+                'sinf': 'Sinf hayoti',
+                'sayohat': 'Sayohat',
+                'sport': 'Sport',
+                'bayram': 'Bayram'
+            };
+            return kategoriyalar[kod] || kod;
+        }
+
+        function sananiFormatla(sana) {
+            const date = new Date(sana);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('uz-UZ', options);
+        }
+
+        // ============= EVENT LISTENERLAR =============
+        document.addEventListener('DOMContentLoaded', () => {
+            initStorage();
+            
+            // Avtomatik kirishni tekshirish (eslab qolish bo'lsa)
+            const eslabQolgan = localStorage.getItem('rememberMe');
+            const joriyFoydalanuvchi = getCurrentUser();
+            
+            if (eslabQolgan === 'true' && joriyFoydalanuvchi) {
+                // Agar eslab qolish belgilangan bo'lsa va foydalanuvchi mavjud bo'lsa
+                sahifaKorsat('boshSahifa');
+            } else {
+                // Aks holda login sahifasini ko'rsat
+                sahifaKorsat('loginSahifasi');
+                // Eslab qolish o'chirilgan bo'lsa, eski ma'lumotlarni tozalaymiz
+                localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+            }
+            
+            // Event listenerlar
+            document.getElementById('qidiruvInput').addEventListener('input', qidiruvTekshir);
+            
+            document.querySelectorAll('.kategoriya-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.kategoriya-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    aktivKategoriya = e.target.dataset.kategoriya;
+                    qidiruvTekshir();
+                });
+            });
+            
+            document.getElementById('rasmQoshishBtn').addEventListener('click', () => {
+                if (!isAuthenticated()) {
+                    alert('Iltimos, avval tizimga kiring');
+                    sahifaKorsat('loginSahifasi');
+                } else {
+                    modalOchish('rasmQoshishModal');
+                }
+            });
+            
+            document.getElementById('rasmQoshishForm').addEventListener('submit', rasmQoshish);
+            
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const parol = document.getElementById('loginParol').value;
+                const eslabQol = document.getElementById('eslabQol').checked;
+                loginUser(email, parol, eslabQol);
+            });
+            
+            document.getElementById('registerForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const ism = document.getElementById('registerIsm').value;
+                const familiya = document.getElementById('registerFamiliya').value;
+                const email = document.getElementById('registerEmail').value;
+                const sinf = document.getElementById('registerSinf').value;
+                const parol = document.getElementById('registerParol').value;
+                const parolQayta = document.getElementById('registerParolQayta').value;
+                const shartlar = document.getElementById('shartlar').checked;
+                
+                if (parol.length < 6) {
+                    alert('Parol kamida 6 ta belgidan iborat bo\'lishi kerak');
+                    return;
+                }
+                
+                if (parol !== parolQayta) {
+                    alert('Parollar mos kelmadi');
+                    return;
+                }
+                
+                if (!shartlar) {
+                    alert('Foydalanish shartlarini qabul qilishingiz kerak');
+                    return;
+                }
+                
+                registerUser(ism, familiya, email, sinf, parol);
+            });
+            
+            document.getElementById('profilSozlamalarForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const user = getCurrentUser();
+                if (!user) return;
+                
+                const yangilanganIsm = document.getElementById('yangilanganIsm').value;
+                const yangilanganFamiliya = document.getElementById('yangilanganFamiliya').value;
+                const yangilanganSinf = document.getElementById('yangilanganSinf').value;
+                
+                const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+                const userIndex = users.findIndex(u => u.id === user.id);
+                
+                if (userIndex !== -1) {
+                    users[userIndex] = {
+                        ...users[userIndex],
+                        ism: yangilanganIsm,
+                        familiya: yangilanganFamiliya,
+                        sinf: yangilanganSinf
+                    };
+                    
+                    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                    
+                    const { parol, ...userWithoutPassword } = users[userIndex];
+                    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(userWithoutPassword));
+                    
+                    alert('Profil muvaffaqiyatli yangilandi');
+                    profilMalumotlariniYuklash();
+                }
+            });
+            
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.querySelector('.nav-menu').classList.toggle('active');
+                document.querySelector('.nav-auth').classList.toggle('active');
+            });
+            
+            // Modal navigatsiya
+            document.getElementById('modalOldingi').addEventListener('click', () => {
+                // Oldingi rasmga o'tish
+            });
+            
+            document.getElementById('modalKeyingi').addEventListener('click', () => {
+                // Keyingi rasmga o'tish
+            });
+            
+            // Modal yopish
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
